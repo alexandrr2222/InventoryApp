@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Book Inventory</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="forms">
+      <form action="/" method="GET">
+        <label for="new">Search Book</label>
+        <input name="search" />
+        <button>Search</button>
+      </form>
+
+      <div class="newBook">
+        <h2>Add New Book</h2>
+        <form action="/books/new" method="POST">
+          <label for="title">Title</label>
+          <input name="title" id="title" />
+          <label for="author">Author</label>
+          <input name="author" id="author" />
+          <label for="year">Year</label>
+          <input type="number" name="year" id="year" />
+          <label for="categoryBook">Category</label>
+          <select name="categoryBook" id="categoryBook">
+            <option value="">undefined</option>
+            <% locals.categories.forEach((ctg) => { %>
+            <option value="<%= ctg.id%>"><%= ctg.name %></option>
+            <% }) %>
+          </select>
+          <button type="submit">Add</button>
+        </form>
+      </div>
+
+      <div class="ctgParent">
+        <form action="/category/new" method="POST">
+          <label for="newCategory">New Category</label>
+          <input name="newCategory" id="newCategory" />
+          <button type="submit">Add</button>
+        </form>
+        <form action="/category/select" method="GET">
+          <label for="categorySelect">Category</label>
+          <select
+            name="categorySelect"
+            id="categorySelect"
+            onchange="this.form.submit()"
+          >
+            <option value="">All</option>
+            <% locals.categories.forEach((ctg) => { %>
+            <option
+              value="<%= ctg.id%>"
+              <%= String(ctg.id) === locals.selectedCategory ? "selected" : "" %>
+            >
+              <%= ctg.name %>
+            </option>
+            <% }) %>
+          </select>
+          <% if (locals.selectedCategory) { %>
+          <button
+            formaction="/category/delete"
+            formmethod="POST"
+            formnovalidate
+          >
+            Delete
+          </button>
+          <label for="editCategory">Edited name</label>
+          <input name="editCategory" id="editCategory" required />
+          <button formaction="/category/edit" formmethod="POST">Edit</button>
+          <% } %>
+        </form>
+      </div>
+    </div>
+
+    <ul>
+      <% locals.books.forEach((book) => { %>
+      <li>
+        <%= book.title %>
+        by
+        <%= book.author ?? "Unknown Author"%>
+        (<%= book.year ?? "Unknown Year"%>) -
+        <%= book.categoryName ?? "Uncategorized"%>
+        <form action="/books/<%= book.id %>/delete" method="POST">
+          <button type="submit">delete</button>
+        </form>
+        <button
+          onclick="
+            document.querySelector('.editBookForm<%= book.id %>').classList.toggle('hidden')
+          "
+        >
+          Edit
+        </button>
+        <form
+          action="/books/<%= book.id %>/edit"
+          method="POST"
+          id="<%= book.id %>"
+          class="editBookForm<%= book.id %> hidden"
+        >
+          <label for="titleEdit<%= book.id %>">Title</label>
+          <input
+            value="<%= book.title %>"
+            name="titleEdit"
+            id="titleEdit<%= book.id %>"
+          />
+          <label for="authorEdit<%= book.id %>">Author</label>
+          <input
+            value="<%= book.author %>"
+            name="authorEdit"
+            id="authorEdit<%= book.id %>"
+          />
+          <label for="yearEdit<%= book.id %>">Year</label>
+          <input
+            value="<%= book.year %>"
+            type="number"
+            name="yearEdit"
+            id="yearEdit<%= book.id %>"
+          />
+          <label for="categoryBookEdit<%= book.id %>">Category</label>
+          <select name="categoryBookEdit" id="categoryBookEdit<%= book.id %>">
+            <option value="">undefined</option>
+            <% locals.categories.forEach((ctg) => { %>
+            <option
+              value="<%= ctg.id%>"
+              <%= ctg.id === book.categoryId ? "selected" : "" %>
+            >
+              <%= ctg.name %>
+            </option>
+            <% }) %>
+          </select>
+          <button type="submit">submit edit</button>
+        </form>
+      </li>
+      <% }) %>
+    </ul>
+  </body>
+</html>
