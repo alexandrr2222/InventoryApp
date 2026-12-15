@@ -1,0 +1,15 @@
+li {
+  display: flex;
+  gap: 1rem;
+}
+.forms {
+  display: flex;
+  gap: 5rem;
+}
+.ctgParent {
+  display: flex;
+  gap: 1rem;
+}
+.hidden {
+  display: none;
+}
