@@ -4,44 +4,25 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Book Inventory</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="/styles.css" />
   </head>
   <body>
-    <div class="forms">
-      <form action="/" method="GET">
-        <label for="new">Search Book</label>
-        <input name="search" />
-        <button>Search</button>
-      </form>
+    <% const currentCategory = locals.categories.find((ctg) => String(ctg.id) === locals.selectedCategory); %>
 
-      <div class="newBook">
-        <h2>Add New Book</h2>
-        <form action="/books/new" method="POST">
-          <label for="title">Title</label>
-          <input name="title" id="title" />
-          <label for="author">Author</label>
-          <input name="author" id="author" />
-          <label for="year">Year</label>
-          <input type="number" name="year" id="year" />
-          <label for="categoryBook">Category</label>
-          <select name="categoryBook" id="categoryBook">
-            <option value="">undefined</option>
-            <% locals.categories.forEach((ctg) => { %>
-            <option value="<%= ctg.id%>"><%= ctg.name %></option>
-            <% }) %>
-          </select>
-          <button type="submit">Add</button>
-        </form>
-      </div>
+    <aside class="sidebar">
+      <h1 class="logo">Book Inventory</h1>
+      <div class="divider"></div>
 
-      <div class="ctgParent">
-        <form action="/category/new" method="POST">
-          <label for="newCategory">New Category</label>
-          <input name="newCategory" id="newCategory" />
-          <button type="submit">Add</button>
-        </form>
-        <form action="/category/select" method="GET">
-          <label for="categorySelect">Category</label>
+      <section class="panel">
+        <h2>Category</h2>
+        <form action="/category/select" method="GET" class="stack">
+          <label for="categorySelect" class="visually-hidden">Category</label>
           <select
             name="categorySelect"
             id="categorySelect"
@@ -58,80 +39,136 @@
             <% }) %>
           </select>
           <% if (locals.selectedCategory) { %>
-          <button
-            formaction="/category/delete"
-            formmethod="POST"
-            formnovalidate
-          >
-            Delete
-          </button>
-          <label for="editCategory">Edited name</label>
+          <label for="editCategory">Rename</label>
           <input name="editCategory" id="editCategory" required />
-          <button formaction="/category/edit" formmethod="POST">Edit</button>
+          <div class="row">
+            <button formaction="/category/edit" formmethod="POST">Rename</button>
+            <button
+              class="danger"
+              formaction="/category/delete"
+              formmethod="POST"
+              formnovalidate
+            >
+              Delete
+            </button>
+          </div>
           <% } %>
         </form>
-      </div>
-    </div>
+      </section>
 
-    <ul>
-      <% locals.books.forEach((book) => { %>
-      <li>
-        <%= book.title %>
-        by
-        <%= book.author ?? "Unknown Author"%>
-        (<%= book.year ?? "Unknown Year"%>) -
-        <%= book.categoryName ?? "Uncategorized"%>
-        <form action="/books/<%= book.id %>/delete" method="POST">
-          <button type="submit">delete</button>
+      <section class="panel">
+        <h2>New Category</h2>
+        <form action="/category/new" method="POST" class="row">
+          <label for="newCategory" class="visually-hidden">New category</label>
+          <input name="newCategory" id="newCategory" placeholder="Name…" required />
+          <button type="submit">Add</button>
         </form>
-        <button
-          onclick="
-            document.querySelector('.editBookForm<%= book.id %>').classList.toggle('hidden')
-          "
-        >
-          Edit
-        </button>
-        <form
-          action="/books/<%= book.id %>/edit"
-          method="POST"
-          id="<%= book.id %>"
-          class="editBookForm<%= book.id %> hidden"
-        >
-          <label for="titleEdit<%= book.id %>">Title</label>
-          <input
-            value="<%= book.title %>"
-            name="titleEdit"
-            id="titleEdit<%= book.id %>"
-          />
-          <label for="authorEdit<%= book.id %>">Author</label>
-          <input
-            value="<%= book.author %>"
-            name="authorEdit"
-            id="authorEdit<%= book.id %>"
-          />
-          <label for="yearEdit<%= book.id %>">Year</label>
-          <input
-            value="<%= book.year %>"
-            type="number"
-            name="yearEdit"
-            id="yearEdit<%= book.id %>"
-          />
-          <label for="categoryBookEdit<%= book.id %>">Category</label>
-          <select name="categoryBookEdit" id="categoryBookEdit<%= book.id %>">
-            <option value="">undefined</option>
+      </section>
+
+      <div class="divider"></div>
+
+      <section class="panel">
+        <h2>New Book</h2>
+        <form action="/books/new" method="POST" class="stack">
+          <label for="title">Title</label>
+          <input name="title" id="title" required />
+          <label for="author">Author</label>
+          <input name="author" id="author" />
+          <label for="year">Year</label>
+          <input type="number" name="year" id="year" />
+          <label for="categoryBook">Category</label>
+          <select name="categoryBook" id="categoryBook">
+            <option value="">Uncategorized</option>
             <% locals.categories.forEach((ctg) => { %>
-            <option
-              value="<%= ctg.id%>"
-              <%= ctg.id === book.categoryId ? "selected" : "" %>
-            >
-              <%= ctg.name %>
-            </option>
+            <option value="<%= ctg.id%>"><%= ctg.name %></option>
             <% }) %>
           </select>
-          <button type="submit">submit edit</button>
+          <button type="submit" class="primary">Add Book</button>
         </form>
-      </li>
-      <% }) %>
-    </ul>
+      </section>
+    </aside>
+
+    <main>
+      <header class="topbar">
+        <h2><%= currentCategory ? currentCategory.name : "All Books" %></h2>
+        <form action="/" method="GET" class="search">
+          <label for="search" class="visually-hidden">Search books</label>
+          <input name="search" id="search" placeholder="Search…" />
+        </form>
+      </header>
+
+      <ul class="books">
+        <% if (locals.books.length === 0) { %>
+        <li class="empty">No books here yet.</li>
+        <% } %>
+        <% locals.books.forEach((book) => { %>
+        <li class="book">
+          <div class="book-main">
+            <div class="book-info">
+              <h3><%= book.title %></h3>
+              <p class="meta">
+                <%= book.author ?? "Unknown author" %> ·
+                <%= book.year ?? "Unknown year" %>
+              </p>
+              <span class="tag <%= book.categoryName ? "" : "tag-empty" %>">
+                <%= book.categoryName ?? "Uncategorized" %>
+              </span>
+            </div>
+            <div class="actions">
+              <button
+                type="button"
+                onclick="document.querySelector('.editBookForm<%= book.id %>').classList.toggle('hidden')"
+              >
+                Edit
+              </button>
+              <form action="/books/<%= book.id %>/delete" method="POST">
+                <button type="submit" class="danger">Delete</button>
+              </form>
+            </div>
+          </div>
+
+          <form
+            action="/books/<%= book.id %>/edit"
+            method="POST"
+            class="edit-form editBookForm<%= book.id %> hidden"
+          >
+            <label for="titleEdit<%= book.id %>">Title</label>
+            <input
+              value="<%= book.title %>"
+              name="titleEdit"
+              id="titleEdit<%= book.id %>"
+              required
+            />
+            <label for="authorEdit<%= book.id %>">Author</label>
+            <input
+              value="<%= book.author %>"
+              name="authorEdit"
+              id="authorEdit<%= book.id %>"
+            />
+            <label for="yearEdit<%= book.id %>">Year</label>
+            <input
+              value="<%= book.year %>"
+              type="number"
+              name="yearEdit"
+              id="yearEdit<%= book.id %>"
+            />
+            <label for="categoryBookEdit<%= book.id %>">Category</label>
+            <select name="categoryBookEdit" id="categoryBookEdit<%= book.id %>">
+              <option value="">Uncategorized</option>
+              <% locals.categories.forEach((ctg) => { %>
+              <option
+                value="<%= ctg.id%>"
+                <%= ctg.id === book.categoryId ? "selected" : "" %>
+              >
+                <%= ctg.name %>
+              </option>
+              <% }) %>
+            </select>
+            <button type="submit" class="primary">Save</button>
+          </form>
+        </li>
+        <% }) %>
+      </ul>
+    </main>
   </body>
 </html>

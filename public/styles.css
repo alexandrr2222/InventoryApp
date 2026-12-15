@@ -1,15 +1,333 @@
-li {
-  display: flex;
-  gap: 1rem;
+/* Colors taken from OlexTask */
+:root {
+  --bg: #232220;
+  --sidebar: #2a2724;
+  --surface: #2f2e2b;
+  --surface-hover: #373432;
+  --input: #201f1e;
+  --border: #3d3936;
+  --text: #ece6dc;
+  --muted: #958c80;
+  --red: #96413e;
+  --red-hover: #a84b47;
+  --gold: #b6944e;
+  --radius: 6px;
 }
-.forms {
-  display: flex;
-  gap: 5rem;
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
-.ctgParent {
-  display: flex;
-  gap: 1rem;
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Lora", Georgia, serif;
+  font-size: 1rem;
+  line-height: 1.4;
 }
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 .hidden {
-  display: none;
+  display: none !important;
+}
+
+/* ---------- Sidebar ---------- */
+
+.sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  padding: 1.75rem 1.25rem;
+  background: var(--sidebar);
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.logo {
+  text-align: center;
+  font-size: 1.9rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+
+.divider {
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--red) 15%, var(--red) 85%, transparent);
+  opacity: 0.8;
+}
+
+.panel h2 {
+  margin-bottom: 0.6rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.stack label {
+  margin-top: 0.3rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.row {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.row > input {
+  flex: 1;
+  min-width: 0;
+}
+
+/* ---------- Form controls ---------- */
+
+input,
+select,
+button {
+  font: inherit;
+  color: inherit;
+}
+
+input,
+select {
+  width: 100%;
+  padding: 0.5rem 0.7rem;
+  background: var(--input);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  outline: none;
+}
+
+.row > input {
+  width: auto;
+}
+
+input:focus,
+select:focus {
+  border-color: var(--gold);
+}
+
+input::placeholder {
+  color: var(--muted);
+  opacity: 0.7;
+}
+
+button {
+  padding: 0.45rem 0.9rem;
+  background: var(--surface-hover);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+button:hover {
+  background: #403c39;
+}
+
+button.primary {
+  margin-top: 0.6rem;
+  background: var(--red);
+  border-color: var(--red);
+}
+
+button.primary:hover {
+  background: var(--red-hover);
+}
+
+button.danger:hover {
+  background: var(--red);
+  border-color: var(--red);
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+/* ---------- Main ---------- */
+
+main {
+  min-width: 0;
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.5rem;
+  background: #2f2c2b;
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.25);
+}
+
+.topbar h2 {
+  font-size: 1.4rem;
+  font-weight: 500;
+}
+
+.search input {
+  width: 280px;
+}
+
+.books {
+  list-style: none;
+  margin: 0;
+  padding: 1.25rem 1.5rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(420px, 1fr));
+  gap: 1rem;
+  align-items: start;
+}
+
+.empty {
+  color: var(--muted);
+}
+
+/* ---------- Book card ---------- */
+
+.book {
+  padding: 0.9rem 1.1rem;
+  background: var(--surface);
+  border-left: 3px solid var(--border);
+  border-radius: var(--radius);
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.book:hover,
+.book:focus-within {
+  background: var(--surface-hover);
+  border-left-color: var(--red);
+}
+
+.tag {
+  display: inline-block;
+  margin-top: 0.5rem;
+  padding: 0.1rem 0.55rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.03em;
+  color: var(--text);
+  background: var(--input);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+}
+
+.tag-empty {
+  color: var(--muted);
+  font-style: italic;
+}
+
+.book-main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.book-info {
+  min-width: 0;
+}
+
+.book h3 {
+  font-size: 1.15rem;
+  font-weight: 500;
+}
+
+.meta {
+  margin-top: 0.2rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.actions {
+  display: flex;
+  gap: 0.4rem;
+  flex-shrink: 0;
+}
+
+.actions form {
+  margin: 0;
+}
+
+.actions button {
+  padding: 0.3rem 0.7rem;
+  font-size: 0.85rem;
+}
+
+.edit-form {
+  margin-top: 0.9rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--border);
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.5rem 0.8rem;
+  align-items: center;
+}
+
+.edit-form label {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.edit-form button {
+  grid-column: 2;
+  justify-self: start;
+  margin-top: 0.2rem;
+}
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 800px) {
+  body {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    position: static;
+    height: auto;
+  }
+
+  .books {
+    grid-template-columns: 1fr;
+  }
+
+  .search input {
+    width: 100%;
+  }
 }
