@@ -75,7 +75,13 @@ p {
 
 .divider {
   height: 2px;
-  background: linear-gradient(90deg, transparent, var(--red) 15%, var(--red) 85%, transparent);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--red) 15%,
+    var(--red) 85%,
+    transparent
+  );
   opacity: 0.8;
 }
 
@@ -149,7 +155,9 @@ button {
   border: 1px solid var(--border);
   border-radius: var(--radius);
   cursor: pointer;
-  transition: background 0.15s, border-color 0.15s;
+  transition:
+    background 0.15s,
+    border-color 0.15s;
 }
 
 button:hover {
@@ -227,7 +235,9 @@ main {
   background: var(--surface);
   border-left: 3px solid var(--border);
   border-radius: var(--radius);
-  transition: background 0.15s, border-color 0.15s;
+  transition:
+    background 0.15s,
+    border-color 0.15s;
 }
 
 .book:hover,
@@ -267,6 +277,9 @@ main {
 .book h3 {
   font-size: 1.15rem;
   font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .meta {
